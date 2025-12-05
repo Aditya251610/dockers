@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  api-gateway:
+    build:
+      context: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "8000:8000"
+    networks:
+      - micro-net
+    depends_on:
+      - user-service
+
+  user-service:
+    build:
+      context: ./user-service
+    container_name: user-service
+    ports:
+      - "8001:8001"
+    networks:
+      - micro-net
+
+networks:
+  micro-net:

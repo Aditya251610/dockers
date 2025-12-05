@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  api-gateway:
+    build: ./api-gateway
+    container_name: flow3-api-gateway
+    ports:
+      - "8000:8000"
+    depends_on:
+      - auth-service
+      - user-service
+      - profile-service
+    networks:
+      - flow3-net
+
+  auth-service:
+    build: ./auth-service
+    container_name: flow3-auth
+    ports:
+      - "8002:8002"   # exposed for testing login
+    networks:
+      - flow3-net
+
+  user-service:
+    build: ./user-service
+    container_name: flow3-user
+    networks:
+      - flow3-net
+
+  profile-service:
+    build: ./profile-service
+    container_name: flow3-profile
+    networks:
+      - flow3-net
+
+networks:
+  flow3-net:
+    driver: bridge
